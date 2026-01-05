@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1e2f3g4h5i6j"]
+
+[ext_resource type="Script" path="res://scripts/RangedEnemy.gd" id="1_klmno"]
+[ext_resource type="Texture2D" uid="uid://c68s8qklf226g" path="res://icon.svg" id="2_pqrst"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_67890"]
+radius = 32.0
+height = 128.0
+
+[node name="RangedEnemy" type="CharacterBody2D"]
+script = ExtResource("1_klmno")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_pqrst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_67890")

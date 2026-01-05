@@ -1,0 +1,35 @@
+<svg width="100" height="400" viewBox="0 0 100 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 墙基础 -->
+  <rect x="0" y="0" width="100" height="400" fill="#704214"/>
+  
+  <!-- 墙边缘 -->
+  <rect x="90" y="0" width="10" height="400" fill="#8B4513"/>
+  
+  <!-- 砖墙纹理 -->
+  <pattern id="wallPattern" x="0" y="0" width="100" height="40" patternUnits="userSpaceOnUse">
+    <!-- 水平砖块分隔线 -->
+    <line x1="0" y1="40" x2="100" y2="40" stroke="#553311" stroke-width="2"/>
+    
+    <!-- 砖块 -->
+    <rect x="0" y="0" width="50" height="40" fill="none" stroke="#553311" stroke-width="1"/>
+    <rect x="50" y="0" width="50" height="40" fill="none" stroke="#553311" stroke-width="1"/>
+    
+    <!-- 垂直砖块分隔线 -->
+    <line x1="50" y1="0" x2="50" y2="40" stroke="#553311" stroke-width="1"/>
+  </pattern>
+  
+  <!-- 应用纹理 -->
+  <rect x="0" y="0" width="90" height="400" fill="url(#wallPattern)" opacity="0.4"/>
+  
+  <!-- 墙裂缝 -->
+  <path d="M80 50 L85 70 L90 90 L85 110 L80 130" fill="none" stroke="#442211" stroke-width="1.5"/>
+  <path d="M85 200 L90 220 L85 240 L80 260 L75 280" fill="none" stroke="#442211" stroke-width="1.5"/>
+  <path d="M75 350 L80 370 L85 390" fill="none" stroke="#442211" stroke-width="1.5"/>
+  
+  <!-- 墙上的突出石块 -->
+  <path d="M90 100 L95 95 L100 100 L95 105 Z" fill="#553311"/>
+  <path d="M90 150 L95 145 L100 150 L95 155 Z" fill="#553311"/>
+  <path d="M90 250 L95 245 L100 250 L95 255 Z" fill="#553311"/>
+  <path d="M90 300 L95 295 L100 300 L95 305 Z" fill="#553311"/>
+  <path d="M90 350 L95 345 L100 350 L95 355 Z" fill="#553311"/>
+</svg>

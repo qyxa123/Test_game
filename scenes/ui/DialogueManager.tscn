@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1y2x3w4r5t6y"]
+
+[ext_resource type="Script" path="res://scripts/DialogueManager.gd" id="1_abcde"]
+
+[node name="DialogueManager" type="CanvasLayer"]
+script = ExtResource("1_abcde")
+
+[node name="DialogueBox" type="Panel" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+_import_path = NodePath("")
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextLabel" type="RichTextLabel" parent="DialogueBox"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+_import_path = NodePath("")
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -80.0
+
+[node name="OptionsContainer" type="VBoxContainer" parent="DialogueBox"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+_import_path = NodePath("")
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0

@@ -1,0 +1,35 @@
+<svg width="128" height="160" viewBox="0 0 128 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- 门框 -->
+  <rect x="24" y="10" width="80" height="140" rx="5" ry="5" fill="#4a2511" stroke="#2d1a0d" stroke-width="4"/>
+  
+  <!-- 门 -->
+  <rect x="30" y="15" width="68" height="130" rx="3" ry="3" fill="#6d4c41" stroke="#4a2511" stroke-width="2">
+    <animate id="doorOpen" attributeName="x" from="30" to="98" dur="0.5s" begin="indefinite" fill="freeze"/>
+  </rect>
+  
+  <!-- 门把手 -->
+  <circle cx="90" cy="85" r="5" fill="#f57c00" stroke="#ef6c00" stroke-width="1.5">
+    <animate attributeName="cx" from="90" to="158" dur="0.5s" begin="doorOpen.begin" fill="freeze"/>
+  </circle>
+  
+  <!-- 锁和魔法符文 -->
+  <g id="lock">
+    <!-- 锁 -->
+    <circle cx="64" cy="45" r="8" fill="#78909c" stroke="#546e7a" stroke-width="1.5"/>
+    
+    <!-- 魔法符文 -->
+    <path d="M64 35 L70 45 L64 55 L58 45 Z" fill="none" stroke="#9c27b0" stroke-width="2" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="64" cy="45" r="12" fill="none" stroke="#9c27b0" stroke-width="1" stroke-dasharray="2 2" opacity="0.5">
+      <animate attributeName="r" values="12;14;12" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 门框顶部装饰 -->
+  <rect x="44" y="5" width="40" height="5" fill="#4a2511" rx="2" ry="2"/>
+  
+  <!-- 门框纹理 -->
+  <rect x="28" y="15" width="3" height="130" fill="#3e2110"/>
+  <rect x="97" y="15" width="3" height="130" fill="#3e2110"/>
+</svg>

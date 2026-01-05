@@ -1,0 +1,4 @@
+[gd_resource type="RectangleShape2D" load_steps=1 format=2]
+
+[resource]
+extents = Vector2(400, 50)

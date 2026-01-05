@@ -1,0 +1,6 @@
+[gd_resource type="TileSet" load_steps=2 format=3 uid="uid://c7y7g7y7g7y7"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tileset.png" id="1_tuvwx"]
+
+[resource]
+source_id = 1

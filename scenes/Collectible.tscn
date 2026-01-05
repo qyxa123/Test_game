@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3r2v63j9q2o8"]
+
+[ext_resource type="Script" path="res://scripts/Collectible.gd" id="1_37x8k"]
+[ext_resource type="Texture2D" path="res://assets/sprites/echo_placeholder.svg" id="2_wlq29"]
+
+[sub_resource type="Animation" id="animation_1"]
+length = 2.0
+loop = true
+step = 0.1
+track_0/type = "value"
+track_0/path = NodePath("Sprite2D:position")
+track_0/interp = 1
+track_0/loop_wrap = true
+track_0/imported = false
+track_0/enabled = true
+track_0/keys = {"times": [0.0, 0.5, 1.0, 1.5, 2.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0], "values": [Vector2(0, -5), Vector2(0, 5), Vector2(0, -5), Vector2(0, 5), Vector2(0, -5)]}
+track_1/type = "value"
+track_1/path = NodePath("Sprite2D:modulate")
+track_1/interp = 1
+track_1/loop_wrap = true
+track_1/imported = false
+track_1/enabled = true
+track_1/keys = {"times": [0.0, 0.5, 1.0, 1.5, 2.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0], "values": [Color(0.8, 0.4, 1, 1), Color(1, 0.6, 1, 1), Color(0.8, 0.4, 1, 1), Color(1, 0.6, 1, 1), Color(0.8, 0.4, 1, 1)]}
+track_2/type = "value"
+track_2/path = NodePath("Sprite2D:scale")
+track_2/interp = 1
+track_2/loop_wrap = true
+track_2/imported = false
+track_2/enabled = true
+track_2/keys = {"times": [0.0, 0.5, 1.0, 1.5, 2.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0], "values": [Vector2(0.5, 0.5), Vector2(0.55, 0.55), Vector2(0.5, 0.5), Vector2(0.55, 0.55), Vector2(0.5, 0.5)]}
+
+[sub_resource type="Animation" id="animation_2"]
+length = 0.5
+loop = false
+step = 0.1
+track_0/type = "value"
+track_0/path = NodePath("Sprite2D:scale")
+track_0/interp = 1
+track_0/loop_wrap = true
+track_0/imported = false
+track_0/enabled = true
+track_0/keys = {"times": [0.0, 0.25, 0.5], "transitions": [1.0, 1.0, 1.0], "values": [Vector2(0.5, 0.5), Vector2(0.7, 0.7), Vector2(0, 0)]}
+track_1/type = "value"
+track_1/path = NodePath("Sprite2D:modulate")
+track_1/interp = 1
+track_1/loop_wrap = true
+track_1/imported = false
+track_1/enabled = true
+track_1/keys = {"times": [0.0, 0.25, 0.5], "transitions": [1.0, 1.0, 1.0], "values": [Color(0.8, 0.4, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+
+[node name="Collectible" type="Area2D"]
+script = ExtResource("1_37x8k")
+collectible_type = 0
+value = 1
+respawn_time = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = CircleShape2D(radius=15)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_wlq29")
+scale = Vector2(0.5, 0.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/float = SubResource("animation_1")
+anims/collect = SubResource("animation_2")
+
+[node name="GlowParticles" type="GPUParticles2D" parent="."]
+emitting = true
+amount = 15
+lifetime = 1.0
+process_material = ParticleProcessMaterial(emission_shape=1, emission_sphere_radius=10, initial_velocity_min=5, initial_velocity_max=20, initial_angular_velocity_min=-90, initial_angular_velocity_max=90, color=Color(0.8, 0.4, 1, 0.8), gravity=-Vector2(0, 10))
+
+[node name="CollectParticles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.8
+process_material = ParticleProcessMaterial(emission_shape=1, emission_sphere_radius=15, initial_velocity_min=30, initial_velocity_max=80, initial_angular_velocity_min=-180, initial_angular_velocity_max=180, color=Color(1, 0.6, 1, 0.9), gravity=-Vector2(0, 20))
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

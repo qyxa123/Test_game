@@ -1,0 +1,176 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5r896m7l5tne"]
+
+[ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_0yof3"]
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="2_ik36m"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_h9m2t"]
+[ext_resource type="PackedScene" path="res://scenes/Collectible.tscn" id="4_w7g1y"]
+[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="5_z9h1u"]
+[ext_resource type="PackedScene" path="res://scenes/ExitArea.tscn" id="6_7g8v2"]
+
+[sub_resource type="Animation" id="Animation_h1f6c"]
+resource_name = "level_intro"
+length = 2.0
+loop = false
+tracks/0/type = "value"
+tracks/0/path = NodePath("Camera2D:zoom")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {"times": [0.0, 2.0], "transitions": [1.0, 1.0], "update": 1, "values": [[1.2, 1.2], [1.0, 1.0]]}
+
+[node name="Level2" type="Node2D"]
+
+
+
+[node name="LevelManager" type="Node2D" parent="."]
+script = ExtResource("1_0yof3")
+level_name = "高级挑战"
+next_level_path = "res://scenes/Level3.tscn"
+level_type = 2
+required_collectibles = 6
+score_multiplier = 1.5
+
+[node name="Background" type="ParallaxBackground" parent="."]
+
+[node name="BackgroundLayer" type="ParallaxLayer" parent="./Background"]
+motion_scale = Vector2(1.0, 1.0)
+
+[node name="Sprite2D" type="Sprite2D" parent="./Background/BackgroundLayer"]
+position = Vector2(400.0, 300.0)
+scale = Vector2(2.0, 2.0)
+modulate = Color(0.15, 0.1, 0.1, 1.0)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="./Ground"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Ground/StaticBody2D"]
+shape = SubResource("RectangleShape2D_3y49l")
+
+[node name="Sprite2D" type="Sprite2D" parent="./Ground/StaticBody2D"]
+position = Vector2(0.0, 32.0)
+modulate = Color(0.3, 0.3, 0.4, 1.0)
+
+[node name="Platform1" type="StaticBody2D" parent="./Ground"]
+position = Vector2(200.0, 300.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Ground/Platform1"]
+shape = SubResource("RectangleShape2D_1w59l")
+
+[node name="Sprite2D" type="Sprite2D" parent="./Ground/Platform1"]
+position = Vector2(0.0, 32.0)
+modulate = Color(0.4, 0.4, 0.5, 1.0)
+
+[node name="Platform2" type="StaticBody2D" parent="./Ground"]
+position = Vector2(400.0, 200.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Ground/Platform2"]
+shape = SubResource("RectangleShape2D_2w59l")
+
+[node name="Sprite2D" type="Sprite2D" parent="./Ground/Platform2"]
+position = Vector2(0.0, 32.0)
+modulate = Color(0.5, 0.5, 0.6, 0.7)
+
+[node name="Platform3" type="StaticBody2D" parent="./Ground"]
+position = Vector2(600.0, 300.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Ground/Platform3"]
+shape = SubResource("RectangleShape2D_4w59l")
+
+[node name="Sprite2D" type="Sprite2D" parent="./Ground/Platform3"]
+position = Vector2(0.0, 32.0)
+modulate = Color(0.6, 0.6, 0.7, 0.8)
+
+[node name="Platform4" type="StaticBody2D" parent="./Ground"]
+position = Vector2(800.0, 200.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Ground/Platform4"]
+shape = SubResource("RectangleShape2D_5w59l")
+
+[node name="Sprite2D" type="Sprite2D" parent="./Ground/Platform4"]
+position = Vector2(0.0, 32.0)
+modulate = Color(0.7, 0.7, 0.8, 0.9)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(400.0, 300.0)
+current = true
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(100.0, 400.0)
+
+[node name="Player" parent="."]
+instance = ExtResource("3_h9m2t")
+position = Vector2(100.0, 400.0)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Collectible1" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(200.0, 250.0)
+
+[node name="Collectible2" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(300.0, 400.0)
+
+[node name="Collectible3" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(400.0, 150.0)
+
+[node name="Collectible4" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(500.0, 250.0)
+
+[node name="Collectible5" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(600.0, 250.0)
+
+[node name="Collectible6" parent="./Collectibles"]
+instance = ExtResource("4_w7g1y")
+position = Vector2(800.0, 150.0)
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" parent="./Checkpoints"]
+instance = ExtResource("5_z9h1u")
+position = Vector2(400.0, 400.0)
+
+[node name="Checkpoint2" parent="./Checkpoints"]
+instance = ExtResource("5_z9h1u")
+position = Vector2(700.0, 400.0)
+
+[node name="ExitArea" parent="."]
+instance = ExtResource("6_7g8v2")
+position = Vector2(900.0, 400.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+animations = {"level_intro": SubResource("Animation_h1f6c")}
+
+[node name="LevelInfo" type="Label" parent="."]
+position = Vector2(400.0, 50.0)
+text = "关卡 2: 高级挑战"
+align = 1
+valign = 1
+default_font_size = 24
+custom_colors/font_color = Color(1.0, 1.0, 1.0, 1.0)
+shadow_color = Color(0.0, 0.0, 0.0, 1.0)
+shadow_offset_x = 2
+shadow_offset_y = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3y49l"]
+size = Vector2(2000.0, 64.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w59l"]
+size = Vector2(150.0, 64.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2w59l"]
+size = Vector2(150.0, 64.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4w59l"]
+size = Vector2(150.0, 64.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5w59l"]
+size = Vector2(150.0, 64.0)
+
+[connection signal="level_completed" from="ExitArea" to="LevelManager" method="complete_level"]
+[connection signal="level_started" from="LevelManager" to="AnimationPlayer" method="play"]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgrv663y16wms"]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_5vq2d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7d7g"]
+size = Vector2(20, 20)
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_5vq2d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g7d7g")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]

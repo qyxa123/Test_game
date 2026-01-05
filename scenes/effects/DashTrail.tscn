@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://d6x6c6x6c6x6"]
+
+[ext_resource type="Script" path="res://scripts/DashTrail.gd" id="1_fghij"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_67890"]
+
+[node name="DashTrail" type="Line2D"]
+points = [Vector2(0, 0), Vector2(-50, 0)]
+width = 10.0
+gradient = SubResource("GradientTexture1D_67890")
+script = ExtResource("1_fghij")

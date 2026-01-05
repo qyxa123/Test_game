@@ -1,0 +1,28 @@
+<svg width="400" height="100" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- 地面基础 -->
+  <rect x="0" y="0" width="400" height="100" fill="#654321"/>
+  
+  <!-- 地面顶部边缘 -->
+  <rect x="0" y="0" width="400" height="10" fill="#8B4513"/>
+  
+  <!-- 地面纹理 -->
+  <pattern id="groundPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="40" height="40" fill="none" stroke="#553311" stroke-width="1"/>
+    <circle cx="20" cy="20" r="2" fill="#442211"/>
+    <rect x="15" y="15" width="10" height="10" fill="none" stroke="#442211" stroke-width="0.5"/>
+  </pattern>
+  
+  <!-- 应用纹理 -->
+  <rect x="0" y="0" width="400" height="100" fill="url(#groundPattern)" opacity="0.3"/>
+  
+  <!-- 地面裂缝 -->
+  <path d="M50 20 L60 30 L70 25" fill="none" stroke="#442211" stroke-width="2"/>
+  <path d="M150 15 L170 25 L190 10" fill="none" stroke="#442211" stroke-width="1.5"/>
+  <path d="M250 25 L270 35 L290 30" fill="none" stroke="#442211" stroke-width="1.5"/>
+  <path d="M350 15 L370 25 L390 20" fill="none" stroke="#442211" stroke-width="2"/>
+  
+  <!-- 地面上的石头 -->
+  <path d="M100 10 L110 5 L120 10 L115 15 L105 15 Z" fill="#553311"/>
+  <path d="M200 10 L210 5 L220 10 L215 15 L205 15 Z" fill="#553311"/>
+  <path d="M300 5 L310 0 L320 5 L315 10 L305 10 Z" fill="#553311"/>
+</svg>

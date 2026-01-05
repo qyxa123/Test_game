@@ -1,0 +1,64 @@
+{
+  "dialogues": {
+    "intro_1": {
+      "speaker": "老人",
+      "text": "欢迎来到虚空之境，旅行者。这里是现实与梦境的交界处...",
+      "choices": ["你是谁？", "这是什么地方？", "我为什么在这里？"],
+      "next_dialogues": ["intro_2a", "intro_2b", "intro_2c"]
+    },
+    "intro_2a": {
+      "speaker": "老人",
+      "text": "我是这个世界的守护者，已经在这里守望了无数个纪元。",
+      "choices": ["你能帮助我吗？", "我该怎么离开这里？"],
+      "next_dialogues": ["intro_3a", "intro_3b"]
+    },
+    "intro_2b": {
+      "speaker": "老人",
+      "text": "这里是虚空之境，一个连接所有世界的枢纽。但最近这里开始变得不稳定...",
+      "choices": ["发生了什么？", "这和我有什么关系？"],
+      "next_dialogues": ["intro_3c", "intro_3d"]
+    },
+    "intro_2c": {
+      "speaker": "老人",
+      "text": "那是个好问题。你被选中是因为你拥有特殊的能力 - 穿越现实的能力。",
+      "choices": ["什么能力？", "我不明白..."],
+      "next_dialogues": ["intro_3e", "intro_3f"]
+    },
+    "intro_3a": {
+      "speaker": "老人",
+      "text": "我可以指引你，但最终的道路需要你自己选择。首先，你需要找回你的记忆。",
+      "choices": ["我的记忆？", "我该怎么做？"],
+      "next_dialogues": ["intro_4a", "intro_4b"]
+    },
+    "boss_encounter": {
+      "speaker": "暗影领主",
+      "text": "终于来了，勇者。你以为你能阻止我吗？这个世界将属于暗影！",
+      "choices": ["绝不！", "我们可以谈判...", "你为什么要这么做？"],
+      "next_dialogues": ["boss_fight", "boss_negotiate", "boss_motive"]
+    },
+    "ending_good": {
+      "speaker": "老人",
+      "text": "你成功了，旅行者。虚空之境恢复了平衡，你拯救了所有世界。现在，你可以选择留下或返回...",
+      "choices": ["我想留下", "我要回家"],
+      "next_dialogues": ["ending_stay", "ending_return"]
+    },
+    "ending_bad": {
+      "speaker": "暗影领主",
+      "text": "太迟了！虚空已经被暗影吞噬，所有世界都将毁灭！哈哈哈...",
+      "choices": ["我不会放弃！", "..."],
+      "next_dialogues": ["game_over_fight", "game_over_surrender"]
+    }
+  },
+  "character_info": {
+    "老人": {
+      "description": "虚空之境的守护者，神秘而睿智",
+      "sprite": "guardian.png",
+      "voice_type": "wise_old"
+    },
+    "暗影领主": {
+      "description": "想要吞噬所有世界的黑暗存在",
+      "sprite": "shadow_lord.png",
+      "voice_type": "menacing"
+    }
+  }
+}

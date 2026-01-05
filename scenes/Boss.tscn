@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5w7c7g2w7q7x"]
+
+[ext_resource type="Script" path="res://scripts/Boss.gd" id="1_abcde"]
+[ext_resource type="Texture2D" uid="uid://c68p1jftu03j8" path="res://icon.svg" id="2_fghij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12345"]
+size = Vector2(128, 128)
+
+[node name="Boss" type="CharacterBody2D"]
+script = ExtResource("1_abcde")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_fghij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_12345")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+_import_path = NodePath("")
+offset_left = -50.0
+offset_top = -80.0
+offset_right = 50.0
+offset_bottom = -70.0
+

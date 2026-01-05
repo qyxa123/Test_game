@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0j4w2w2w2w2"]
+
+[ext_resource type="Script" path="res://scripts/SoundManager.gd" id="1_w2w2w"]
+
+[node name="SoundManager" type="Node"]
+script = ExtResource("1_w2w2w")

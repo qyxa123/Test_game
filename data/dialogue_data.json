@@ -1,0 +1,18 @@
+{
+  "intro": [
+    {
+      "speaker": "Narrator",
+      "text": "Welcome to the world of Echoes."
+    },
+    {
+      "speaker": "Player",
+      "text": "Where am I?"
+    }
+  ],
+  "level1_start": [
+    {
+      "speaker": "Guide",
+      "text": "Be careful. This place is dangerous."
+    }
+  ]
+}

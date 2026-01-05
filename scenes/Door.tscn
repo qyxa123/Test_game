@@ -1,0 +1,116 @@
+[gd_scene load_steps=5 format=3 uid="uid://bv4q607vq1f6c"]
+
+[ext_resource type="Script" path="res://scripts/Door.gd" id="1_8gwd1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/door_placeholder.svg" id="2_mw3m0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8hbm"]
+extents = Vector2(30, 50)
+
+[sub_resource type="Animation" id="animation_1"]
+length = 2.0
+loop = true
+step = 0.1
+track_0/type = "value"
+track_0/path = NodePath("Sprite2D:modulate")
+track_0/interp = 1
+track_0/loop_wrap = true
+track_0/imported = false
+track_0/enabled = true
+track_0/keys = {"times": [0.0, 0.5, 1.0, 1.5, 2.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0], "values": [Color(0.3, 0.6, 1, 0.8), Color(0.5, 0.7, 1, 1), Color(0.3, 0.6, 1, 0.8), Color(0.5, 0.7, 1, 1), Color(0.3, 0.6, 1, 0.8)]}
+
+[sub_resource type="Animation" id="animation_2"]
+length = 1.0
+loop = false
+step = 0.05
+track_0/type = "value"
+track_0/path = NodePath("Sprite2D:scale")
+track_0/interp = 1
+track_0/loop_wrap = true
+track_0/imported = false
+track_0/enabled = true
+track_0/keys = {"times": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "values": [Vector2(0.5, 0.5), Vector2(0.5, 0.55), Vector2(0.5, 0.6), Vector2(0.5, 0.65), Vector2(0.5, 0.7), Vector2(0.5, 0.75)]}
+track_1/type = "value"
+track_1/path = NodePath("Sprite2D:modulate")
+track_1/interp = 1
+track_1/loop_wrap = true
+track_1/imported = false
+track_1/enabled = true
+track_1/keys = {"times": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], "transitions": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "values": [Color(0.3, 0.6, 1, 1), Color(0.4, 0.7, 1, 1), Color(0.5, 0.8, 1, 1), Color(0.6, 0.9, 1, 1), Color(0.8, 1, 1, 1), Color(1, 1, 1, 0)]}
+track_2/type = "value"
+track_2/path = NodePath("DoorCollider:disabled")
+track_2/interp = 1
+track_2/loop_wrap = true
+track_2/imported = false
+track_2/enabled = true
+track_2/keys = {"times": [0.0, 0.5], "transitions": [1.0, 1.0], "values": [false, true]}
+
+[sub_resource type="Animation" id="animation_3"]
+length = 0.5
+loop = false
+step = 0.05
+track_0/type = "value"
+track_0/path = NodePath("InteractParticles:emitting")
+track_0/interp = 1
+track_0/loop_wrap = true
+track_0/imported = false
+track_0/enabled = true
+track_0/keys = {"times": [0.0, 0.01, 0.49, 0.5], "transitions": [1.0, 1.0, 1.0, 1.0], "values": [false, true, true, false]}
+
+[node name="Door" type="Area2D" groups=["doors"]]
+script = ExtResource("1_8gwd1")
+required_echo = 5
+destination_scene = ""
+
+[node name="DoorCollider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_f8hbm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mw3m0")
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.3, 0.6, 1, 0.8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/idle = SubResource("animation_1")
+anims/open = SubResource("animation_2")
+anims/interact = SubResource("animation_3")
+
+[node name="GlowParticles" type="GPUParticles2D" parent="."]
+emitting = true
+amount = 20
+lifetime = 1.5
+process_material = ParticleProcessMaterial(emission_shape=1, emission_sphere_radius=20, initial_velocity_min=5, initial_velocity_max=15, initial_angular_velocity_min=-90, initial_angular_velocity_max=90, color=Color(0.3, 0.6, 1, 0.8), gravity=-Vector2(0, 10))
+
+[node name="InteractParticles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.8
+process_material = ParticleProcessMaterial(emission_shape=1, emission_sphere_radius=30, initial_velocity_min=20, initial_velocity_max=60, initial_angular_velocity_min=-180, initial_angular_velocity_max=180, color=Color(0.6, 0.8, 1, 0.9), gravity=-Vector2(0, 30))
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="DoorVisual" type="Node2D" parent="."]
+
+[node name="DoorOutline" type="Sprite2D" parent="./DoorVisual"]
+texture = ExtResource("2_mw3m0")
+scale = Vector2(0.55, 0.55)
+modulate = Color(0.6, 0.8, 1, 0.5)
+
+[node name="DoorGlow" type="Sprite2D" parent="./DoorVisual"]
+texture = ExtResource("2_mw3m0")
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.2, 0.4, 0.8, 0.3)
+
+[node name="InteractHint" type="Control" parent="."]
+visible = false
+position = Vector2(0, -80)
+
+[node name="Label" type="Label" parent="./InteractHint"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "按E交互 (需要5个能量)"
+align = 1
+valign = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

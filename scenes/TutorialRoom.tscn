@@ -1,0 +1,104 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scripts/LevelManager.gd" type="Script" id=1]
+[ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/Collectible.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/Door.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/Enemy.tscn" type="PackedScene" id=5]
+
+[node name="TutorialRoom" type="Node2D"]
+script = ExtResource( 1 )
+
+[node name="Background" type="ParallaxBackground" parent="."]
+scroll_scale = Vector2( 0.5, 0.5 )
+
+[node name="BackgroundLayer" type="ParallaxLayer" parent="./Background"]
+motion_scale = Vector2( 1, 1 )
+
+[node name="Sprite" type="Sprite" parent="./Background/BackgroundLayer"]
+texture = load("res://assets/sprites/background.svg")
+scale = Vector2( 0.5, 0.5 )
+
+[node name="Grounds" type="Node2D" parent="."]
+
+[node name="Ground1" type="StaticBody2D" parent="./Grounds"]
+position = Vector2( 100, 400 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Grounds/Ground1"]
+shape = load("res://data/collision_shapes/ground_hitbox.tres")
+
+[node name="Sprite" type="Sprite" parent="./Grounds/Ground1"]
+texture = load("res://assets/sprites/ground_texture.svg")
+scale = Vector2( 2, 0.5 )
+
+[node name="Ground2" type="StaticBody2D" parent="./Grounds"]
+position = Vector2( 350, 320 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Grounds/Ground2"]
+shape = load("res://data/collision_shapes/ground_hitbox.tres")
+
+[node name="Sprite" type="Sprite" parent="./Grounds/Ground2"]
+texture = load("res://assets/sprites/ground_texture.svg")
+scale = Vector2( 1.5, 0.5 )
+
+[node name="Ground3" type="StaticBody2D" parent="./Grounds"]
+position = Vector2( 600, 250 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Grounds/Ground3"]
+shape = load("res://data/collision_shapes/ground_hitbox.tres")
+
+[node name="Sprite" type="Sprite" parent="./Grounds/Ground3"]
+texture = load("res://assets/sprites/ground_texture.svg")
+scale = Vector2( 1.2, 0.5 )
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2( 200, 300 )
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./Wall"]
+shape = RectangleShape2D( extents=(25, 100) )
+
+[node name="Sprite" type="Sprite" parent="./Wall"]
+texture = load("res://assets/sprites/wall_texture.svg")
+scale = Vector2( 0.5, 2 )
+
+[node name="Player" parent="/root/TutorialRoom"]
+instance = ExtResource( 2 )
+position = Vector2( 100, 350 )
+
+[node name="Camera2D" type="Camera2D" parent="./Player"]
+position = Vector2( 0, 0 )
+current = true
+limit_left = 0
+limit_top = 0
+limit_right = 800
+limit_bottom = 600
+
+[node name="EchoCollectible" parent="."]
+instance = ExtResource( 3 )
+position = Vector2( 350, 280 )
+collectible_type = 0
+value = 1
+
+[node name="Door" parent="."]
+instance = ExtResource( 4 )
+position = Vector2( 600, 210 )
+echo_cost = 1
+is_locked = true
+
+[node name="Enemy" parent="."]
+instance = ExtResource( 5 )
+position = Vector2( 450, 350 )
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2( 700, 210 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="./ExitArea"]
+shape = RectangleShape2D( extents=(30, 50) )
+
+[node name="Label" type="Label" parent="./ExitArea"]
+position = Vector2( -20, -60 )
+text = "出口"
+custom_colors/font_color = Color( 0.8, 1, 0.8, 1 )
+
+[connection signal="body_entered" from="./ExitArea" to="." method="_on_exit_area_body_entered"]

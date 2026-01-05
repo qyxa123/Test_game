@@ -1,0 +1,216 @@
+<svg width="64" height="128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 虚空传送门渐变 -->
+    <radialGradient id="voidPortal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10002b" stop-opacity="1"/>
+      <stop offset="20%" stop-color="#240046" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#3c096c" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#5a189a" stop-opacity="0.7"/>
+      <stop offset="80%" stop-color="#7209b7" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0.4"/>
+    </radialGradient>
+    
+    <!-- 传送门边缘渐变 -->
+    <radialGradient id="portalEdge" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#9d4edd" stop-opacity="0.8"/>
+      <stop offset="85%" stop-color="#c77dff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e0aaff" stop-opacity="1"/>
+    </radialGradient>
+    
+    <!-- 虚空能量渐变 -->
+    <linearGradient id="voidEnergy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4361ee" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#4cc9f0" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4361ee" stop-opacity="0.9"/>
+    </linearGradient>
+    
+    <!-- 符文发光渐变 -->
+    <radialGradient id="runeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0aaff" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#c77dff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0"/>
+    </radialGradient>
+    
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="portalGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="runeFilter">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 门框背景 -->
+  <rect x="0" y="0" width="64" height="128" fill="#2d1b69" opacity="0.3"/>
+  
+  <!-- 虚空传送门主体 -->
+  <ellipse cx="32" cy="64" rx="24" ry="56" fill="url(#voidPortal)" filter="url(#portalGlow)" opacity="0.9">
+    <animateTransform attributeName="transform" type="rotate" 
+                      from="0 32 64" to="360 32 64" dur="20s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- 传送门边缘光环 -->
+  <ellipse cx="32" cy="64" rx="28" ry="60" fill="none" stroke="url(#portalEdge)" stroke-width="4" filter="url(#strongGlow)" opacity="0.8">
+    <animateTransform attributeName="transform" type="rotate" 
+                      from="0 32 64" to="-360 32 64" dur="15s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- 内层光环 -->
+  <ellipse cx="32" cy="64" rx="20" ry="48" fill="none" stroke="url(#voidEnergy)" stroke-width="2" opacity="0.7">
+    <animateTransform attributeName="transform" type="rotate" 
+                      from="0 32 64" to="360 32 64" dur="10s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- 虚空符文 -->
+  <g opacity="0.8" filter="url(#runeFilter)">
+    <!-- 上方符文 -->
+    <g transform="translate(32, 16)">
+      <circle cx="0" cy="0" r="4" fill="url(#runeGlow)" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-6,-6 L6,-6 L6,6 L-6,6 Z" fill="none" stroke="#e0aaff" stroke-width="1" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-8,-8 L8,-8 L8,8 L-8,8 Z" fill="none" stroke="#c77dff" stroke-width="0.5" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 左方符文 -->
+    <g transform="translate(12, 64)">
+      <circle cx="0" cy="0" r="3" fill="url(#runeGlow)" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-5,-5 L5,-5 L5,5 L-5,5 Z" fill="none" stroke="#e0aaff" stroke-width="1" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="4.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 右方符文 -->
+    <g transform="translate(52, 64)">
+      <circle cx="0" cy="0" r="3" fill="url(#runeGlow)" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-5,-5 L5,-5 L5,5 L-5,5 Z" fill="none" stroke="#e0aaff" stroke-width="1" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 下方符文 -->
+    <g transform="translate(32, 112)">
+      <circle cx="0" cy="0" r="4" fill="url(#runeGlow)" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;1;0.9" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-6,-6 L6,-6 L6,6 L-6,6 Z" fill="none" stroke="#e0aaff" stroke-width="1" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="3.8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-8,-8 L8,-8 L8,8 L-8,8 Z" fill="none" stroke="#c77dff" stroke-width="0.5" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="4.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  
+  <!-- 虚空触手 -->
+  <g opacity="0.6">
+    <path d="M32,8 Q40,24 32,40 Q24,24 32,8" fill="none" stroke="#3c096c" stroke-width="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.1;1" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M8,64 Q24,56 40,64 Q24,72 8,64" fill="none" stroke="#5a189a" stroke-width="1.5" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="7s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.15;1" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M56,64 Q40,56 24,64 Q40,72 56,64" fill="none" stroke="#7209b7" stroke-width="1.5" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.2;1" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M32,120 Q40,104 32,88 Q24,104 32,120" fill="none" stroke="#9d4edd" stroke-width="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.1;1" dur="10s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- 能量粒子 -->
+  <g opacity="0.7">
+    <circle cx="32" cy="32" r="1" fill="#4cc9f0">
+      <animateTransform attributeName="transform" type="translate" 
+                        values="0,0; 0,-8; 0,0" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="16" cy="64" r="0.8" fill="#4361ee">
+      <animateTransform attributeName="transform" type="translate" 
+                        values="0,0; 8,0; 0,0" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="48" cy="64" r="0.9" fill="#9d4edd">
+      <animateTransform attributeName="transform" type="translate" 
+                        values="0,0; -6,0; 0,0" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="32" cy="96" r="1.2" fill="#c77dff">
+      <animateTransform attributeName="transform" type="translate" 
+                        values="0,0; 0,6; 0,0" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.9;0.5" dur="6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 虚空回响波纹 -->
+  <g opacity="0.3">
+    <circle cx="32" cy="64" r="20" fill="none" stroke="#4cc9f0" stroke-width="1">
+      <animate attributeName="r" values="20;30;20" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.1;0.3" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="32" cy="64" r="15" fill="none" stroke="#9d4edd" stroke-width="0.5">
+      <animate attributeName="r" values="15;25;15" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.05;0.2" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 传送门框架装饰 -->
+  <g opacity="0.8">
+    <!-- 左上角装饰 -->
+    <g transform="translate(0, 0)">
+      <path d="M0,16 L8,8 L16,0 L16,16 L0,16 Z" fill="#3c096c" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="7s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 右上角装饰 -->
+    <g transform="translate(64, 0)">
+      <path d="M-16,0 L-8,8 L0,16 L0,0 L-16,0 Z" fill="#3c096c" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 左下角装饰 -->
+    <g transform="translate(0, 128)">
+      <path d="M0,-16 L8,-8 L16,0 L0,0 L0,-16 Z" fill="#3c096c" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    
+    <!-- 右下角装饰 -->
+    <g transform="translate(64, 128)">
+      <path d="M-16,0 L-8,-8 L0,-16 L0,0 L-16,0 Z" fill="#3c096c" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+</svg>

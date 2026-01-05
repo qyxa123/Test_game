@@ -1,0 +1,18 @@
+# Godot-specific ignores
+.godot/
+*.import
+*.translation
+export_presets.cfg
+project.godot.old
+.mono/
+.vscode/
+.vs/
+bin/
+build/
+temp/
+tmp/
+*.user
+
+# OS-specific ignores
+.DS_Store
+Thumbs.db

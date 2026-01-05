@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5w5c5w5c5w5"]
+
+[ext_resource type="Script" path="res://scripts/DustEffect.gd" id="1_abcde"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_12345"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 980, 0)
+initial_velocity_min = -100.0
+initial_velocity_max = 100.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+scale_min = 0.1
+scale_max = 0.3
+
+[node name="DustEffect" type="GPUParticles2D"]
+material = SubResource("ParticleProcessMaterial_12345")
+emitting = true
+one_shot = true
+explosiveness = 0.8
+script = ExtResource("1_abcde")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwbw7ga3gq3d8"]
+
+[ext_resource type="Script" path="res://scripts/FlyingEnemy.gd" id="1_f6j3w"]
+[ext_resource type="Texture2D" uid="uid://c68s8qklf226g" path="res://icon.svg" id="2_t7f6g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5x0s"]
+size = Vector2(128, 128)
+
+[node name="FlyingEnemy" type="CharacterBody2D"]
+script = ExtResource("1_f6j3w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_t7f6g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g5x0s")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1k3w3w3w3w3"]
+
+[ext_resource type="Script" path="res://tests/TestRunner.gd" id="1_w2w2w"]
+[ext_resource type="Script" path="res://tests/PlayerTests.gd" id="2_w3w3w"]
+
+[node name="TestScene" type="Node"]
+script = ExtResource("1_w2w2w")
+
+[node name="PlayerTests" type="Node" parent="."]
+script = ExtResource("2_w3w3w")

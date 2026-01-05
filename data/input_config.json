@@ -1,0 +1,48 @@
+{
+  "move_right": [
+    {
+      "type": "keyboard",
+      "key": "D"
+    },
+    {
+      "type": "keyboard",
+      "key": "Right"
+    }
+  ],
+  "move_left": [
+    {
+      "type": "keyboard",
+      "key": "A"
+    },
+    {
+      "type": "keyboard",
+      "key": "Left"
+    }
+  ],
+  "jump": [
+    {
+      "type": "keyboard",
+      "key": "W"
+    },
+    {
+      "type": "keyboard",
+      "key": "Space"
+    },
+    {
+      "type": "keyboard",
+      "key": "Up"
+    }
+  ],
+  "interact": [
+    {
+      "type": "keyboard",
+      "key": "E"
+    }
+  ],
+  "attack": [
+    {
+      "type": "keyboard",
+      "key": "Space"
+    }
+  ]
+}

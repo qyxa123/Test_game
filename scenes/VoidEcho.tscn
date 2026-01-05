@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5g3x8q2y7x1n"]
+
+[ext_resource type="Script" path="res://scripts/VoidEcho.gd" id="1_8x5y2"]
+[ext_resource type="Texture2D" uid="uid://c8x5y2q3z7x1n" path="res://sprites/echo.png" id="2_3f4g5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1a2b3"]
+radius = 16.0
+
+[node name="VoidEcho" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_8x5y2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_3f4g5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1a2b3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
